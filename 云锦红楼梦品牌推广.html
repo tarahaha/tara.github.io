@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>织梦入锦 · 云锦红楼</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --gold: #b8903a;
+    --gold-light: #e8c96a;
+    --rouge: #8b2635;
+    --rouge-soft: #c4526a;
+    --jade: #3a6b5a;
+    --cream: #f5ede0;
+    --parchment: #ede0cb;
+    --silk: #f9f3ea;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Noto Serif SC', serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(184,144,58,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(139,38,53,0.1) 0%, transparent 50%),
+      var(--ink);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(90deg, rgba(184,144,58,0.03) 0px, rgba(184,144,58,0.03) 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(0deg, rgba(184,144,58,0.03) 0px, rgba(184,144,58,0.03) 1px, transparent 1px, transparent 60px);
+  }
+
+  .hero-deco {
+    position: absolute;
+    font-size: 280px;
+    opacity: 0.04;
+    font-family: 'Ma Shan Zheng', cursive;
+    color: var(--gold);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .hero-deco.left { left: -40px; top: 50%; transform: translateY(-50%); }
+  .hero-deco.right { right: -40px; top: 50%; transform: translateY(-50%); }
+
+  .brand-tag {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(52px, 10vw, 100px);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), #9a6f28);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    text-shadow: none;
+  }
+
+  .hero-sub {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: rgba(245,237,224,0.7);
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    font-size: 15px;
+    line-height: 2;
+    color: rgba(245,237,224,0.65);
+    font-weight: 300;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto;
+  }
+
+  /* ===== COSTUME CARDS ===== */
+  .costume-grid {
+    display: grid;
+    gap: 60px;
+  }
+
+  .costume-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(184,144,58,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .costume-card:nth-child(even) {
+    direction: rtl;
+  }
+  .costume-card:nth-child(even) > * {
+    direction: ltr;
+  }
+
+  .costume-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rouge), var(--gold), var(--jade));
+  }
+
+  .card-visual {
+    background: linear-gradient(135deg, #1e1208, #2d1a0e);
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(184,144,58,0.08), transparent 70%);
+  }
+
+  .character-initial {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 120px;
+    color: rgba(184,144,58,0.12);
+    position: absolute;
+  }
+
+  .ai-prompt-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(184,144,58,0.3);
+    border-radius: 2px;
+    padding: 14px;
+    z-index: 2;
+  }
+
+  .ai-prompt-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .ai-prompt-text {
+    font-size: 11px;
+    line-height: 1.7;
+    color: rgba(245,237,224,0.7);
+    font-style: italic;
+  }
+
+  .card-content {
+    padding: 50px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .character-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .char-name {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  .char-badge {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--rouge-soft);
+    border: 1px solid rgba(196,82,106,0.4);
+    padding: 3px 10px;
+  }
+
+  .original-text {
+    font-size: 14px;
+    line-height: 2.2;
+    color: rgba(245,237,224,0.85);
+    margin-bottom: 32px;
+    padding: 24px;
+    background: rgba(184,144,58,0.05);
+    border-left: 2px solid var(--gold);
+    font-weight: 300;
+  }
+
+  .original-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .yunjin-intro {
+    font-size: 13px;
+    line-height: 2;
+    color: rgba(245,237,224,0.6);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .elements-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .element-tag {
+    font-size: 11px;
+    padding: 5px 14px;
+    border: 1px solid;
+    letter-spacing: 1px;
+  }
+
+  .element-tag.rouge { border-color: var(--rouge-soft); color: var(--rouge-soft); }
+  .element-tag.gold { border-color: var(--gold); color: var(--gold); }
+  .element-tag.jade { border-color: #5a9b85; color: #5a9b85; }
+
+  .craft-note {
+    font-size: 12px;
+    color: rgba(245,237,224,0.45);
+    line-height: 1.8;
+    padding-top: 20px;
+    border-top: 1px solid rgba(184,144,58,0.12);
+    font-style: italic;
+  }
+
+  /* ===== WHAT IS YUNJIN ===== */
+  .yunjin-section {
+    background: linear-gradient(180deg, var(--ink) 0%, #100a04 50%, var(--ink) 100%);
+    padding: 120px 20px;
+  }
+
+  .yunjin-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .big-quote {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(18px, 3vw, 26px);
+    line-height: 2;
+    color: rgba(245,237,224,0.8);
+    margin-bottom: 60px;
+    position: relative;
+    padding: 0 40px;
+  }
+
+  .big-quote::before, .big-quote::after {
+    content: '「';
+    font-size: 60px;
+    color: rgba(184,144,58,0.2);
+    position: absolute;
+    top: -10px;
+    left: 0;
+    line-height: 1;
+  }
+  .big-quote::after {
+    content: '」';
+    left: auto;
+    right: 0;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 80px;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px solid rgba(184,144,58,0.12);
+    position: relative;
+  }
+
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20%; right: 20%;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .stat-num {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 48px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(245,237,224,0.5);
+    letter-spacing: 2px;
+    line-height: 1.8;
+  }
+
+  /* ===== HOW TO USE ===== */
+  .usage-section {
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .step-list {
+    display: grid;
+    gap: 32px;
+    margin-top: 60px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .step-num-box {
+    width: 80px;
+    height: 80px;
+    border: 1px solid rgba(184,144,58,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-num {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 36px;
+    color: var(--gold);
+  }
+
+  .step-title {
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    line-height: 2;
+    color: rgba(245,237,224,0.55);
+    font-weight: 300;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(184,144,58,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 36px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: rgba(245,237,224,0.3);
+    letter-spacing: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .costume-card {
+      grid-template-columns: 1fr;
+    }
+    .costume-card:nth-child(even) {
+      direction: ltr;
+    }
+    .card-visual {
+      min-height: 280px;
+    }
+    .card-content {
+      padding: 32px 24px;
+    }
+    .stats-row {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .step {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco left">锦</div>
+  <div class="hero-deco right">梦</div>
+  <p class="brand-tag">云锦 · 非物质文化遗产 · 传世织造</p>
+  <h1 class="hero-title">织梦入锦</h1>
+  <p class="hero-sub">红楼梦 × 南京云锦 · 千年织造之美</p>
+  <div class="divider"></div>
+  <p class="hero-desc">
+    《红楼梦》笔墨之间，藏着中国最华美的服饰密码。<br>
+    每一件衣裳，皆是织工的诗篇，锦缎的传奇。<br>
+    以云锦重现红楼风华，让文学之美落入现实肌理。
+  </p>
+</section>
+
+<!-- COSTUME CARDS -->
+<div style="background: linear-gradient(180deg, var(--ink), #0e0905 50%, var(--ink)); padding: 80px 0;">
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">CHAPTER 01</span>
+    <h2 class="section-title">红楼衣香 · 原文溯源</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="costume-grid">
+
+    <!-- 王熙凤 -->
+    <div class="costume-card">
+      <div class="card-visual">
+        <span class="character-initial">凤</span>
+        <div class="ai-prompt-box">
+          <span class="ai-prompt-label">AI 生图提示词 · AI Image Prompt</span>
+          <p class="ai-prompt-text">
+            一位雍容华贵的古装女子，身着大红色云锦织金外袍，缀满金线盘绣牡丹，领口与袖口饰以孔雀羽纹金边，腰系五彩攒花结长穗，头戴金步摇与翡翠翎羽，背景为朱红宫廷廊柱，中国工笔重彩风格，精细织物质感，超高清。
+          </p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="character-tag">
+          <span class="char-name">王熙凤</span>
+          <span class="char-badge">荣国府管家</span>
+        </div>
+        <div class="original-text">
+          <span class="original-label">原著描写 · 第三回</span>
+          头上戴着金丝八宝攒珠髻，绾着朝阳五凤挂珠钗；项上戴着赤金盘螭璎珞圈；裙边系着豆绿宫绦，双衡比目玫瑰佩；身上穿着缕金百蝶穿花大红洋缎窄裉袄，外罩五彩刻丝石青银鼠褂，下着翡翠撒花洋绉裙。
+        </div>
+        <p class="yunjin-intro">
+          此段描写集中了中国传统织物的最高规格——缕金、刻丝、洋缎三重工艺并用。云锦的「织金」技艺正源于此类「缕金」工艺，以真金捻线与彩丝交织，历经数百道工序，方成一寸华光。王熙凤这身装束，以今日云锦重织，可将金线密度提升至每厘米80根，远超传统标准。
+        </p>
+        <div class="elements-row">
+          <span class="element-tag rouge">织金牡丹</span>
+          <span class="element-tag gold">刻丝工艺</span>
+          <span class="element-tag jade">五彩盘绣</span>
+          <span class="element-tag rouge">金线攒花</span>
+        </div>
+        <p class="craft-note">
+          云锦还原建议：以「库锦·织金」品类为基，选大红底色，以K24真金线织就百蝶穿花主纹，刻丝补边，配翡翠绿撒花提花裙，全件约需2500工时。
+        </p>
+      </div>
+    </div>
+
+    <!-- 林黛玉 -->
+    <div class="costume-card">
+      <div class="card-visual">
+        <span class="character-initial">黛</span>
+        <div class="ai-prompt-box">
+          <span class="ai-prompt-label">AI 生图提示词 · AI Image Prompt</span>
+          <p class="ai-prompt-text">
+            一位清雅绝尘的古装女子，身着淡雅月白云锦薄裳，隐约可见细密的冰裂纹提花底纹，外披轻烟色银丝蝉翼纱，腰系浅绿水纹绫带，发簪珍珠白玉蝶簪，神情含愁如诗，背景为竹林细雨，意境飘逸，宋代仕女画风格，淡彩精绘。
+          </p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="character-tag">
+          <span class="char-name">林黛玉</span>
+          <span class="char-badge">潇湘馆主</span>
+        </div>
+        <div class="original-text">
+          <span class="original-label">原著描写 · 第三回</span>
+          两弯似蹙非蹙罥烟眉，一双似喜非喜含情目……身上穿着缕金红绣鞋，身穿斗纹锦缎，外罩一件雪青色的缎子裙……淡极始知花更艳，愁多焉得玉无痕。
+        </div>
+        <div class="original-text" style="margin-top: 12px;">
+          <span class="original-label">另见描写 · 第四十九回</span>
+          黛玉换上掐金挖云红香羊皮小靴，罩了一件大红羽纱面白狐狸里的鹤氅，束一条青金闪绿双环四合如意绦……
+        </div>
+        <p class="yunjin-intro">
+          黛玉的服色以冷淡清雅为主，却偶有「大红鹤氅」一出，冷暖对比之间，映出其性情的复杂。云锦中的「妆花」工艺可在同一织物上呈现多达十六色的渐变过渡，恰可还原这份「冰雪中一点朱砂」的层次美感。
+        </p>
+        <div class="elements-row">
+          <span class="element-tag jade">雪青提花</span>
+          <span class="element-tag gold">妆花工艺</span>
+          <span class="element-tag rouge">掐金挖云</span>
+          <span class="element-tag jade">四合如意纹</span>
+        </div>
+        <p class="craft-note">
+          云锦还原建议：以「妆花缎」品类，月白底色织冰裂暗纹，用苏绣补金线勾边，整体清冷中透华贵。配色参考：月白+霜蓝+点缀朱砂。
+        </p>
+      </div>
+    </div>
+
+    <!-- 贾宝玉 -->
+    <div class="costume-card">
+      <div class="card-visual">
+        <span class="character-initial">玉</span>
+        <div class="ai-prompt-box">
+          <span class="ai-prompt-label">AI 生图提示词 · AI Image Prompt</span>
+          <p class="ai-prompt-text">
+            一位俊美风雅的古装少年公子，身着银红色云锦箭袖袍，胸前织就金线游龙戏珠纹，腰间系碧玉白玉双鱼佩，束金线宽腰带，头戴紫金冠，颈挂通灵宝玉，气质温润如玉，背景为园林假山，工笔人物画风，精致华贵。
+          </p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="character-tag">
+          <span class="char-name">贾宝玉</span>
+          <span class="char-badge">怡红公子</span>
+        </div>
+        <div class="original-text">
+          <span class="original-label">原著描写 · 第三回</span>
+          头上戴着束发嵌宝紫金冠，齐眉勒着二龙抢珠金抹额；穿一件二色金百蝶穿花大红箭袖，束着五彩丝攒花结长穗宫绦，外罩石青起花八团倭缎排穗褂；登着青缎粉底小朝靴。
+        </div>
+        <p class="yunjin-intro">
+          「二色金」是云锦织金技艺中的一种特殊表现：以赤金线与淡金线交错排布，在不同光线角度下呈现深浅金色变化，如同锦缎在呼吸。「八团倭缎」则指八个团花图案均匀分布的提花缎，为明清贵族男装最高规制之一。
+        </p>
+        <div class="elements-row">
+          <span class="element-tag gold">二色织金</span>
+          <span class="element-tag rouge">八团团花</span>
+          <span class="element-tag jade">游龙戏珠</span>
+          <span class="element-tag gold">石青起花</span>
+        </div>
+        <p class="craft-note">
+          云锦还原建议：以「库缎·起花」品类，石青底起八团金云龙纹，选用双色金线实现「二色金」效果，配宝玉专属通灵纹样点缀，极具收藏价值。
+        </p>
+      </div>
+    </div>
+
+    <!-- 薛宝钗 -->
+    <div class="costume-card">
+      <div class="card-visual">
+        <span class="character-initial">钗</span>
+        <div class="ai-prompt-box">
+          <span class="ai-prompt-label">AI 生图提示词 · AI Image Prompt</span>
+          <p class="ai-prompt-text">
+            一位端庄大方的古装女子，身着象牙白云锦长裙，遍布精细的暗纹海棠花提花，外披月白色对襟褂，无多余装饰，仅以一支金镶玉蝴蝶发钗为饰，气质沉静雍容，如清荷出水，背景为白墙青砖，工笔画风，清雅淡致。
+          </p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="character-tag">
+          <span class="char-name">薛宝钗</span>
+          <span class="char-badge">蘅芜院主</span>
+        </div>
+        <div class="original-text">
+          <span class="original-label">原著描写 · 第八回</span>
+          头上挽着漆黑油光的鬓儿，蜜合色棉袄，玫瑰紫二色金银鼠比肩褂，葱黄绫棉裙，一色半新不旧，看去不觉奢华。唇不点而红，眉不画而翠，脸若银盆，眼如水杏。
+        </div>
+        <div class="original-text" style="margin-top:12px;">
+          <span class="original-label">另见描写</span>
+          罕言寡语，人谓装愚；随分从时，自云守拙。
+        </div>
+        <p class="yunjin-intro">
+          宝钗服色以「蜜合、葱黄、玫瑰紫」等中性色为主，「不觉奢华」却「二色金银鼠」——这正是云锦「暗花」工艺的最佳注脚：花纹与底色同色系，须在光线流动时方见华彩，内敛而不失贵气，与宝钗性格高度吻合。
+        </p>
+        <div class="elements-row">
+          <span class="element-tag jade">暗花提纹</span>
+          <span class="element-tag gold">二色金银</span>
+          <span class="element-tag rouge">蜜合色系</span>
+          <span class="element-tag jade">玫瑰紫调</span>
+        </div>
+        <p class="craft-note">
+          云锦还原建议：以「库缎·暗花」品类，蜜合色底织海棠暗纹，花纹仅以金线细勾轮廓，低调而考究。此类制作难度高于显色织金，工时约3000小时以上。
+        </p>
+      </div>
+    </div>
+
+    <!-- 秦可卿 -->
+    <div class="costume-card">
+      <div class="card-visual">
+        <span class="character-initial">卿</span>
+        <div class="ai-prompt-box">
+          <span class="ai-prompt-label">AI 生图提示词 · AI Image Prompt</span>
+          <p class="ai-prompt-text">
+            一位妩媚华贵的古装贵妇，身着销金翠绿云锦长裙，遍布折枝花卉与蝴蝶穿花纹，外披紫檀色妆花褂，领口绣红梅纹，腰系金线沉香宫绦，步摇点翠为饰，神态媚丽，如洛神降世，背景为华美内室，重彩工笔，精工细描。
+          </p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="character-tag">
+          <span class="char-name">秦可卿</span>
+          <span class="char-badge">宁国府少奶奶</span>
+        </div>
+        <div class="original-text">
+          <span class="original-label">原著描写 · 第五回</span>
+          案上设着武则天当日镜室中设的宝镜，一边摆着飞燕立着舞过的金盘……壁上悬着唐伯虎画的《海棠春睡图》，两边有宋学士秦太虚写的一副对联……身上有西施浣过的纱衾，室内有红娘抱过的鸳枕……
+        </div>
+        <p class="yunjin-intro">
+          秦可卿寝室描写是《红楼梦》中最为繁复的陈设笔墨之一，织物之精美令人叹为观止：西施之纱、鸳鸯之枕，每件均有历史典故。云锦的「妆花」技艺融合彩织与挖梭，可在单件织物中同时呈现绘画般的花卉写实效果，素有「织中之圣」美誉。
+        </p>
+        <div class="elements-row">
+          <span class="element-tag rouge">妆花绣</span>
+          <span class="element-tag gold">销金纹</span>
+          <span class="element-tag jade">折枝花卉</span>
+          <span class="element-tag rouge">点翠配饰</span>
+        </div>
+        <p class="craft-note">
+          云锦还原建议：以「妆花缎」顶级品类，采用「挖花盘织」技法，以18色彩线分段织就折枝海棠、牡丹组合纹，每一朵花独立配色，为云锦中难度最高之品类。
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- WHAT IS YUNJIN -->
+<section class="yunjin-section">
+  <div class="yunjin-inner">
+    <span class="section-num" style="display:block; margin-bottom:20px;">CHAPTER 02</span>
+    <h2 class="section-title" style="text-align:center; margin-bottom:40px;">何为云锦</h2>
+    <div class="divider" style="margin-bottom:50px;"></div>
+
+    <div class="big-quote">
+      云锦，以其色彩丰富、华美如云而得名，<br>
+      是中国传统丝织工艺的最高峰，<br>
+      被誉为「中国古代织锦工艺史上最后一座里程碑」。
+    </div>
+
+    <p style="font-size:15px; line-height:2.4; color:rgba(245,237,224,0.65); font-weight:300; max-width:700px; margin:0 auto 60px;">
+      南京云锦距今已有1600余年历史，自东晋始，历经南朝、隋唐、宋元，至明清时期成为皇家专用织物。其核心技艺「妆花」，以大花楼木机手工挑织，一台机器需两人配合，一人在上提花，一人在下引纬，每天仅能织成约5至6厘米。2009年，南京云锦织造技艺列入联合国教科文组织人类非物质文化遗产代表作名录。
+    </p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">1600</span>
+        <span class="stat-label">年传承历史<br>始于东晋时期</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2009</span>
+        <span class="stat-label">年入选<br>联合国非遗名录</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5cm</span>
+        <span class="stat-label">每日产量<br>纯手工挑织极限</span>
+      </div>
+    </div>
+
+    <div style="margin-top:80px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; text-align:left;">
+      <div style="padding:32px; border:1px solid rgba(184,144,58,0.15);">
+        <div style="color:var(--gold); font-size:20px; font-family:'Ma Shan Zheng',cursive; margin-bottom:16px;">妆花</div>
+        <p style="font-size:12px; line-height:2; color:rgba(245,237,224,0.55); font-weight:300;">云锦最高工艺，以多色彩线「挖花盘织」，可同时使用十六色以上，每一色区独立换梭，花纹层次丰富如绘画，为历代皇家龙袍指定工艺。</p>
+      </div>
+      <div style="padding:32px; border:1px solid rgba(184,144,58,0.15);">
+        <div style="color:var(--gold); font-size:20px; font-family:'Ma Shan Zheng',cursive; margin-bottom:16px;">库锦</div>
+        <p style="font-size:12px; line-height:2; color:rgba(245,237,224,0.55); font-weight:300;">以真金银线为主要装饰，图案富丽堂皇，光泽华贵，传统上用于宫廷礼服与朝服，是彰显身份地位的织物符号。对应书中「刻丝」「缕金」等描写。</p>
+      </div>
+      <div style="padding:32px; border:1px solid rgba(184,144,58,0.15);">
+        <div style="color:var(--gold); font-size:20px; font-family:'Ma Shan Zheng',cursive; margin-bottom:16px;">库缎</div>
+        <p style="font-size:12px; line-height:2; color:rgba(245,237,224,0.55); font-weight:300;">以缎为底，提花精细，光泽柔和，适合日常贵族服饰。暗花库缎花纹与底色同色，须在光线流动时方显华彩，低调而考究，如薛宝钗之风骨。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE THIS CONTENT -->
+<section class="usage-section">
+  <div class="section-header">
+    <span class="section-num">CHAPTER 03</span>
+    <h2 class="section-title">运营落地 · 推广路径</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-num-box"><span class="step-num">一</span></div>
+      <div>
+        <h3 class="step-title">提取原文 → 分角色建立服饰档案</h3>
+        <p class="step-desc">以本文整理的五位核心角色为起点，继续延伸至史湘云（金麒麟）、贾迎春（水晶串珠）、妙玉等人物，每人建立独立的「服饰卡」，包含原著回目、描写原文、织物类型分析三个维度。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num-box"><span class="step-num">二</span></div>
+      <div>
+        <h3 class="step-title">AI生图 → 结合云锦元素复原服饰视觉</h3>
+        <p class="step-desc">使用本文提供的AI提示词，在Midjourney、DALL·E 3、Stable Diffusion等平台生成对应服饰图，可进一步加入「云锦实物纹样扫描图」作为参考图（Reference Image），确保织物纹理符合真实云锦特征。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num-box"><span class="step-num">三</span></div>
+      <div>
+        <h3 class="step-title">内容矩阵 → 多平台分发</h3>
+        <p class="step-desc">小红书：「红楼梦里的穿搭密码」系列，每篇聚焦一个角色，原文+AI图+云锦工艺讲解。微博：#云锦红楼#话题挑战。视频号/抖音：「如果林黛玉穿云锦」短视频，配以非遗匠人织造过程。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num-box"><span class="step-num">四</span></div>
+      <div>
+        <h3 class="step-title">产品转化 → 「红楼云锦」系列商品</h3>
+        <p class="step-desc">以各角色专属纹样开发云锦产品线：王熙凤「百蝶穿花」手包、黛玉「冰裂暗花」方巾、宝玉「八团龙纹」领带、宝钗「海棠暗纹」茶席。高端定制：根据原著描写1:1复原全件服饰，面向文博机构与高净值藏家。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num-box"><span class="step-num">五</span></div>
+      <div>
+        <h3 class="step-title">IP联名 → 扩大品牌影响力</h3>
+        <p class="step-desc">与影视IP（红楼梦翻拍剧）、博物馆（故宫、南京博物院）、汉服品牌寻求联名合作机会。同时可申请「红楼梦授权商品」资质，使产品具备更强的IP背书与收藏价值。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">织锦云梦</div>
+  <p class="footer-text">YUNJIN STUDIO · 南京云锦非物质文化遗产传承品牌</p>
+  <div style="height:1px; background:linear-gradient(90deg, transparent, rgba(184,144,58,0.2), transparent); margin:32px auto; max-width:400px;"></div>
+  <p style="font-size:11px; color:rgba(245,237,224,0.2); letter-spacing:2px;">本文引用《红楼梦》原著文字，仅作文化推广用途。AI提示词可用于Midjourney / DALL·E 3 / 文心一格等平台。</p>
+</footer>
+
+</body>
+</html>

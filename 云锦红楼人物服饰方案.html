@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>织梦入锦 · 云锦红楼 · 人物服饰角色方案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #100a06;
+  --gold: #c9a84c;
+  --gold-light: #e8d08a;
+  --gold-pale: #f5ead6;
+  --rouge: #8b1a2a;
+  --rouge-soft: #b8445a;
+  --jade: #2d5a48;
+  --jade-light: #4a8a6e;
+  --cream: #f5ede0;
+  --parchment: #ede0cb;
+  --silk: #f9f3ea;
+  --daiyu-blue: #4a6d8c;
+  --daiyu-frost: #c8dce8;
+  --baoyu-red: #8b2020;
+  --baoyu-amber: #c47c2a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Noto Serif SC', serif;
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(16,10,6,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+
+.nav-brand {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(245,237,224,0.55);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 3px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(74,109,140,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 60%, rgba(139,26,42,0.12) 0%, transparent 55%),
+    var(--ink);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(201,168,76,0.025) 0px, transparent 1px, transparent 80px),
+    repeating-linear-gradient(0deg, rgba(201,168,76,0.025) 0px, transparent 1px, transparent 80px);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 8px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0.75;
+}
+
+.hero-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(48px, 9vw, 96px);
+  line-height: 1.15;
+  background: linear-gradient(160deg, var(--gold-light), var(--gold), #9a7428, var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+  animation: shimmer 4s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.15); }
+}
+
+.hero-subtitle {
+  font-size: clamp(13px, 2vw, 16px);
+  letter-spacing: 5px;
+  color: rgba(245,237,224,0.5);
+  font-weight: 300;
+  margin-bottom: 48px;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 auto 48px;
+  width: 280px;
+}
+
+.hero-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.hero-divider-line.rev {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.hero-divider-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.hero-desc {
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 2.2;
+  color: rgba(245,237,224,0.55);
+  font-weight: 300;
+  margin: 0 auto 60px;
+}
+
+.hero-chars {
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.hero-char-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero-char-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  border: 1px solid;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-char-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.hero-char-btn:hover .hero-char-icon::before { opacity: 1; }
+
+.hero-char-btn.daiyu .hero-char-icon {
+  border-color: var(--daiyu-blue);
+  color: var(--daiyu-frost);
+  background: rgba(74,109,140,0.1);
+}
+
+.hero-char-btn.daiyu .hero-char-icon::before {
+  background: radial-gradient(circle, rgba(74,109,140,0.3), transparent);
+}
+
+.hero-char-btn.baoyu .hero-char-icon {
+  border-color: var(--baoyu-amber);
+  color: var(--gold-light);
+  background: rgba(139,32,32,0.1);
+}
+
+.hero-char-btn.baoyu .hero-char-icon::before {
+  background: radial-gradient(circle, rgba(196,124,42,0.3), transparent);
+}
+
+.hero-char-label {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: rgba(245,237,224,0.6);
+}
+
+/* ── SECTION BASE ── */
+.section-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding: 6px 16px;
+  border: 1px solid rgba(201,168,76,0.25);
+}
+
+.section-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.section-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 20px;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: rgba(245,237,224,0.5);
+  max-width: 560px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 2;
+}
+
+/* ── CHARACTER SECTION INTRO ── */
+.char-intro {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 80px;
+  align-items: start;
+  margin-bottom: 100px;
+}
+
+.char-intro.reverse {
+  grid-template-columns: 320px 1fr;
+}
+
+.char-intro.reverse .char-portrait { order: -1; }
+
+.char-portrait {
+  position: relative;
+}
+
+.portrait-frame {
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 32px;
+  background: rgba(255,255,255,0.015);
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.daiyu-frame::before {
+  background: linear-gradient(90deg, transparent, var(--daiyu-blue), var(--daiyu-frost), var(--daiyu-blue), transparent);
+}
+
+.baoyu-frame::before {
+  background: linear-gradient(90deg, transparent, var(--baoyu-red), var(--gold), var(--baoyu-red), transparent);
+}
+
+.portrait-char {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 120px;
+  line-height: 1;
+  opacity: 0.08;
+  position: absolute;
+  pointer-events: none;
+}
+
+.daiyu-frame .portrait-char { color: var(--daiyu-frost); }
+.baoyu-frame .portrait-char { color: var(--gold-light); }
+
+.portrait-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 40px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.daiyu-frame .portrait-name { color: var(--daiyu-frost); }
+.baoyu-frame .portrait-name { color: var(--gold-light); }
+
+.portrait-role {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: rgba(245,237,224,0.4);
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-tag {
+  font-size: 11px;
+  padding: 4px 12px;
+  border: 1px solid;
+  letter-spacing: 1px;
+}
+
+.daiyu-frame .portrait-tag { border-color: rgba(74,109,140,0.4); color: var(--daiyu-frost); }
+.baoyu-frame .portrait-tag { border-color: rgba(201,168,76,0.35); color: var(--gold-light); }
+
+.char-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.char-name-large {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.daiyu-section .char-name-large { color: var(--daiyu-frost); }
+.baoyu-section .char-name-large { color: var(--gold-light); }
+
+.char-epithet {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.char-text {
+  font-size: 14px;
+  line-height: 2.2;
+  color: rgba(245,237,224,0.6);
+  font-weight: 300;
+  border-left: 2px solid rgba(201,168,76,0.2);
+  padding-left: 20px;
+}
+
+.original-quote {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,168,76,0.12);
+  padding: 24px 28px;
+  position: relative;
+}
+
+.original-quote::before {
+  content: '原著描写';
+  position: absolute;
+  top: -10px; left: 20px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  background: var(--ink);
+  padding: 0 8px;
+}
+
+.original-quote p {
+  font-size: 13px;
+  line-height: 2.3;
+  color: rgba(245,237,224,0.55);
+  font-weight: 300;
+}
+
+.chapter-ref {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(201,168,76,0.5);
+  margin-top: 10px;
+  display: block;
+}
+
+/* ── COSTUME ELEMENTS ── */
+.costume-elements {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.costume-el {
+  padding: 16px 12px;
+  border: 1px solid rgba(201,168,76,0.12);
+  text-align: center;
+  background: rgba(255,255,255,0.015);
+  transition: all 0.3s;
+}
+
+.costume-el:hover {
+  border-color: rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.04);
+}
+
+.costume-el-icon {
+  font-size: 18px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.costume-el-name {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.costume-el-desc {
+  font-size: 11px;
+  color: rgba(245,237,224,0.4);
+  line-height: 1.6;
+}
+
+/* ── YUNJIN CRAFT BOX ── */
+.yunjin-craft-box {
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 28px 32px;
+  background: rgba(201,168,76,0.03);
+  position: relative;
+  margin-top: 8px;
+}
+
+.yunjin-craft-box::before {
+  content: '云锦工艺还原建议';
+  position: absolute;
+  top: -11px; left: 20px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  background: var(--ink);
+  padding: 0 10px;
+}
+
+.yunjin-craft-box p {
+  font-size: 13px;
+  line-height: 2.1;
+  color: rgba(245,237,224,0.55);
+  font-weight: 300;
+}
+
+.craft-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.craft-tag {
+  font-size: 10px;
+  padding: 4px 14px;
+  letter-spacing: 2px;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+}
+
+/* ── SHOTS SECTION ── */
+.shots-section {
+  border-top: 1px solid rgba(201,168,76,0.08);
+  padding-top: 80px;
+  margin-top: 20px;
+}
+
+.shots-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.shots-subtitle {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: rgba(245,237,224,0.35);
+  margin-bottom: 48px;
+}
+
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.shot-card {
+  border: 1px solid rgba(201,168,76,0.12);
+  overflow: hidden;
+  background: rgba(255,255,255,0.015);
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.shot-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-2px);
+}
+
+.shot-visual {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.shot-visual-text {
+  position: relative;
+  z-index: 2;
+  color: rgba(245,237,224,0.3);
+  text-align: center;
+}
+
+.shot-visual-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 8px;
+  opacity: 0.15;
+}
+
+/* Shot visual backgrounds */
+.shot-full .shot-visual {
+  background: linear-gradient(160deg, #0d1520 0%, #1a2d42 60%, #0a0f15 100%);
+}
+.shot-full.baoyu .shot-visual {
+  background: linear-gradient(160deg, #1a0808 0%, #2d1414 60%, #100505 100%);
+}
+.shot-bust .shot-visual {
+  background: linear-gradient(160deg, #0f1a2a 0%, #1e2f44 60%, #080f1a 100%);
+}
+.shot-bust.baoyu .shot-visual {
+  background: linear-gradient(160deg, #1e0c0c 0%, #321a1a 60%, #120808 100%);
+}
+.shot-detail .shot-visual {
+  background: linear-gradient(160deg, #1a1408 0%, #2a2010 60%, #100c04 100%);
+}
+.shot-accessory .shot-visual {
+  background: linear-gradient(160deg, #0f1f15 0%, #1e3528 60%, #080f0d 100%);
+}
+.shot-scene .shot-visual {
+  background: linear-gradient(160deg, #0a100a 0%, #141e14 60%, #050a05 100%);
+}
+.shot-scene.baoyu .shot-visual {
+  background: linear-gradient(160deg, #1a1005 0%, #2d1e0a 60%, #100800 100%);
+}
+.shot-texture .shot-visual {
+  background: linear-gradient(160deg, #180e04 0%, #2a1c08 60%, #0f0804 100%);
+}
+
+.shot-label {
+  padding: 20px;
+}
+
+.shot-type {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.shot-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.shot-prompt-zh {
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(245,237,224,0.45);
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+
+.shot-prompt-en {
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(201,168,76,0.5);
+  font-style: italic;
+}
+
+.shot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.shot-tag {
+  font-size: 9px;
+  padding: 3px 8px;
+  border: 1px solid rgba(201,168,76,0.15);
+  color: rgba(201,168,76,0.6);
+  letter-spacing: 1px;
+}
+
+/* ── WIDE SHOT CARD ── */
+.shot-card.wide {
+  grid-column: span 2;
+}
+
+.shot-card.wide .shot-visual {
+  height: 200px;
+}
+
+/* ── PLATFORM GUIDE ── */
+.platform-guide {
+  margin-top: 60px;
+  padding: 40px;
+  border: 1px solid rgba(201,168,76,0.12);
+  background: rgba(255,255,255,0.01);
+}
+
+.platform-guide-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.platform-card {
+  padding: 24px;
+  border: 1px solid rgba(201,168,76,0.1);
+  background: rgba(255,255,255,0.015);
+}
+
+.platform-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.platform-eng {
+  font-size: 10px;
+  color: rgba(201,168,76,0.5);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.platform-use {
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(245,237,224,0.45);
+  margin-bottom: 12px;
+}
+
+.platform-tip {
+  font-size: 11px;
+  color: rgba(201,168,76,0.6);
+  padding: 8px 12px;
+  border-left: 2px solid rgba(201,168,76,0.25);
+  background: rgba(201,168,76,0.04);
+  line-height: 1.7;
+}
+
+/* ── CHAR SECTION WRAPPERS ── */
+.daiyu-section {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(74,109,140,0.07) 0%, transparent 50%),
+    var(--ink);
+  padding: 120px 0 60px;
+}
+
+.baoyu-section {
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(139,32,32,0.08) 0%, transparent 50%),
+    var(--ink);
+  padding: 80px 0 60px;
+}
+
+/* ── SECTION DIVIDER ── */
+.char-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 60px 40px;
+}
+
+.char-divider-line {
+  flex: 1;
+  max-width: 400px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2));
+}
+
+.char-divider-line.rev {
+  background: linear-gradient(90deg, rgba(201,168,76,0.2), transparent);
+}
+
+.char-divider-text {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 24px;
+  color: rgba(201,168,76,0.25);
+  letter-spacing: 8px;
+}
+
+/* ── HOW-TO SECTION ── */
+.howto-section {
+  background: rgba(255,255,255,0.01);
+  border-top: 1px solid rgba(201,168,76,0.08);
+  padding: 100px 0;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-top: 60px;
+}
+
+.step-item {
+  padding: 32px 20px;
+  border-right: 1px solid rgba(201,168,76,0.08);
+  text-align: center;
+}
+
+.step-item:last-child { border-right: none; }
+
+.step-num {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 40px;
+  color: rgba(201,168,76,0.2);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.step-title {
+  font-size: 13px;
+  color: var(--cream);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.step-desc {
+  font-size: 11px;
+  color: rgba(245,237,224,0.35);
+  line-height: 1.8;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 60px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+
+.footer-logo {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.footer-note {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(245,237,224,0.25);
+}
+
+/* ── SCROLL ANIMATION ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">织锦红楼 · 角色服饰方案</span>
+  <ul class="nav-links">
+    <li><a href="#daiyu">林黛玉</a></li>
+    <li><a href="#baoyu">贾宝玉</a></li>
+    <li><a href="#guide">使用指南</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">YUNJIN DREAM · 云锦红楼 · 角色服饰 AI 生成方案</p>
+  <h1 class="hero-title">锦绣红楼</h1>
+  <p class="hero-subtitle">人物服饰配饰全景方案 · 云锦工艺还原</p>
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <div class="hero-divider-dot"></div>
+    <div class="hero-divider-line rev"></div>
+  </div>
+  <p class="hero-desc">
+    以《红楼梦》原著服饰描写为基础，结合南京云锦织造工艺，
+    为每一位人物设计完整的 AI 图像生成方案——
+    涵盖全身造型图、半身特写、局部细节、配饰特写、场景融合图，
+    为品牌推广、文化创作、产品设计提供系统化视觉参考。
+  </p>
+  <div class="hero-chars">
+    <a href="#daiyu" class="hero-char-btn daiyu">
+      <div class="hero-char-icon">黛</div>
+      <span class="hero-char-label">林黛玉</span>
+    </a>
+    <a href="#baoyu" class="hero-char-btn baoyu">
+      <div class="hero-char-icon">玉</div>
+      <span class="hero-char-label">贾宝玉</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ 林黛玉 ═══════════════════════════════ -->
+<section id="daiyu" class="daiyu-section">
+<div class="section-wrapper">
+
+  <div class="section-header fade-in">
+    <span class="section-badge">CHARACTER 01 · 金陵十二钗之首</span>
+    <h2 class="section-title" style="color: var(--daiyu-frost);">林黛玉</h2>
+    <div class="section-rule" style="background: var(--daiyu-blue);"></div>
+    <p class="section-desc">绛珠仙草转世，泪尽而逝。素雅清冷的美学意象与云锦"暗花"工艺的内敛之道高度契合。</p>
+  </div>
+
+  <!-- 角色介绍 -->
+  <div class="char-intro fade-in">
+    <div class="char-portrait">
+      <div class="portrait-frame daiyu-frame">
+        <span class="portrait-char">黛</span>
+        <div class="portrait-name">林黛玉</div>
+        <div class="portrait-role">金陵十二钗之首 · 潇湘妃子</div>
+        <div class="portrait-tags">
+          <span class="portrait-tag">素雅清冷</span>
+          <span class="portrait-tag">病态柔美</span>
+          <span class="portrait-tag">才情第一</span>
+          <span class="portrait-tag">还泪而来</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="char-bio">
+      <div>
+        <div class="char-name-large">林黛玉</div>
+        <div class="char-epithet">字颦颦 · 潇湘馆 · 绛珠仙草</div>
+      </div>
+
+      <p class="char-text">
+        前世绛珠仙草，受神瑛侍者甘露之惠，今生化为人形入世，以毕生眼泪相还。
+        她才情冠绝大观园，"葬花吟"传诵古今；性情敏感多思，心思细腻至极，
+        对宝玉情深意重，却终因世俗礼法，含泪而终——"冷月葬诗魂"，千古一叹。
+      </p>
+
+      <div class="original-quote">
+        <p>
+          两弯似蹙非蹙罥烟眉，一双似喜非喜含情目。态生两靥之愁，娇袭一身之病。
+          泪光点点，娇喘微微。闲静时如姣花照水，行动处似弱柳扶风。
+          心较比干多一窍，病如西子胜三分。
+        </p>
+        <span class="chapter-ref">── 第三回《林黛玉抛父进京都》</span>
+      </div>
+
+      <div class="original-quote">
+        <p>
+          头上戴着赤金盘螭璎珞圈；下面掐金挖云红香羊皮小靴；
+          身上穿着缕金百蝶穿花大红洋缎窄裉袄，
+          外罩五彩刻丝石青银鼠褂；下着翡翠撒花洋绉裙。
+          （初进贾府着装。后文多以素雅装束出现，白、绿、月白为常用色。）
+        </p>
+        <span class="chapter-ref">── 第三回 / 初进贾府服饰描写综合</span>
+      </div>
+
+      <div class="costume-elements">
+        <div class="costume-el">
+          <span class="costume-el-icon">🪡</span>
+          <span class="costume-el-name">素色绫罗</span>
+          <span class="costume-el-desc">白、月白、淡绿为主调，体现清冷气质</span>
+        </div>
+        <div class="costume-el">
+          <span class="costume-el-icon">💎</span>
+          <span class="costume-el-name">赤金璎珞</span>
+          <span class="costume-el-desc">盘螭璎珞圈，精致不繁复</span>
+        </div>
+        <div class="costume-el">
+          <span class="costume-el-icon">🌸</span>
+          <span class="costume-el-name">翠撒花裙</span>
+          <span class="costume-el-desc">翡翠色撒花洋绉，轻盈飘逸</span>
+        </div>
+        <div class="costume-el">
+          <span class="costume-el-icon">📿</span>
+          <span class="costume-el-name">白玉簪步摇</span>
+          <span class="costume-el-desc">绛珠草形制，诗意婉约</span>
+        </div>
+      </div>
+
+      <div class="yunjin-craft-box">
+        <p>
+          黛玉服饰之云锦还原，以<strong style="color: var(--gold);">「应缎·暗花」</strong>品类为最佳载体。
+          花纹与底色同色系，须在光线流动时方现后彩，含蓄而考究——与黛玉
+          "闲静时如姣花照水"的气质高度一致。建议选用冰裂纹、水波纹或绛珠草专属纹样，
+          以银线细勾轮廓，极具收藏价值。工时约2800小时以上。
+        </p>
+        <div class="craft-tags">
+          <span class="craft-tag">应缎暗花</span>
+          <span class="craft-tag">冰裂纹</span>
+          <span class="craft-tag">绛珠草纹</span>
+          <span class="craft-tag">银线细描</span>
+          <span class="craft-tag">素色底织</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI 生图方案 -->
+  <div class="shots-section fade-in">
+    <div class="shots-title">林黛玉 · AI 生图全套方案</div>
+    <p class="shots-subtitle">FULL SHOT PLAN · 六视角完整提示词</p>
+
+    <div class="shots-grid">
+
+      <!-- 全身造型图 -->
+      <div class="shot-card shot-full wide fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🖼</span>
+            全身造型图
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">FULL BODY · 全身造型</span>
+          <div class="shot-name">潇湘妃子 · 全身立像</div>
+          <p class="shot-prompt-zh">
+            林黛玉，纤细高挑的古典仕女，身着素白云锦暗花长裙，
+            布满隐现的绛珠草纹，外披轻薄水绿纱衣，衣袂随风飘动；
+            发间簪一支白玉蝴蝶簪，缀粉色绛珠草形步摇；
+            颈戴赤金盘螭璎珞，手执湘竹书卷；
+            眉间若蹙，眼含泪光，神情哀婉动人；
+            全身构图，三分之二身高留白；
+            背景为潇湘馆修竹婆娑，薄雾笼罩，远处竹影朦胧；
+            工笔重彩，宋代仕女画风格，高清精绘
+          </p>
+          <p class="shot-prompt-en">
+            Lin Daiyu full body portrait, slender classical Chinese beauty, wearing white Yunjin silk gown with subtle hidden crimson-pearl grass pattern, light jade-green gauze outer robe flowing in breeze, white jade butterfly hairpin with pink drop ornament, gold coiled-dragon necklace, holding bamboo scroll, slightly furrowed brows, moist melancholy eyes, 2/3 body composition with generous negative space, background misty bamboo grove Xiaoxiang Pavilion, Song dynasty gongbi painting style, masterpiece quality, ultra-detailed, 8K
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">全身构图</span>
+            <span class="shot-tag">三分之二留白</span>
+            <span class="shot-tag">工笔重彩</span>
+            <span class="shot-tag">宋代画风</span>
+            <span class="shot-tag">云锦暗花</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 半身特写 -->
+      <div class="shot-card shot-bust fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">👤</span>
+            半身特写
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">BUST SHOT · 半身特写</span>
+          <div class="shot-name">面若芙蓉 · 上半身像</div>
+          <p class="shot-prompt-zh">
+            林黛玉半身像，面容娟秀如画，
+            聚焦于面部与上半身；
+            素白云锦领口精细，银线绛珠草暗纹若隐若现；
+            发髻微散，鬓边碎发轻拂；
+            眼神哀婉而灵动，泪光盈盈；
+            工笔淡彩，唐寅仕女画韵味，背景虚化竹影
+          </p>
+          <p class="shot-prompt-en">
+            Lin Daiyu bust portrait, exquisite classical face, white Yunjin collar with silver thread hidden pattern, slightly loose hair bun with wispy strands, sorrowful yet luminous eyes glistening with unshed tears, soft gongbi watercolor style, Tang Yin portrait aesthetics, blurred bamboo shadow background, delicate detailed brushwork
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">半身构图</span>
+            <span class="shot-tag">面部细腻</span>
+            <span class="shot-tag">淡彩晕染</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 局部细节：云锦纹样 -->
+      <div class="shot-card shot-detail fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🔍</span>
+            云锦纹样细节
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">DETAIL · 云锦纹样局部</span>
+          <div class="shot-name">暗花织物 · 绛珠草纹</div>
+          <p class="shot-prompt-zh">
+            极近距离微距拍摄古代云锦织物，
+            素白绫缎底，绛珠草纹暗花，
+            以银线细勾花茎，仅在斜角侧光下方显后彩，
+            纹样精细如工笔画，织线排列整齐均匀，
+            织物质感通透柔软，丝光微闪，
+            博物馆级文物摄影风格，极高清，超精细
+          </p>
+          <p class="shot-prompt-en">
+            Extreme macro photograph of ancient Yunjin Nanjing brocade textile, white satin base with hidden crimson-pearl grass motif pattern, silver thread outlining stems visible only at oblique lighting angle, intricate gongbi-level weave detail, even parallel silk threads, luminous soft drape, museum archival photography style, ultra-high resolution, extreme detail
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">云锦微距</span>
+            <span class="shot-tag">暗花细节</span>
+            <span class="shot-tag">文物摄影</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 配饰特写 -->
+      <div class="shot-card shot-accessory fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">💎</span>
+            配饰特写
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">ACCESSORY · 配饰特写</span>
+          <div class="shot-name">赤金璎珞 · 白玉步摇</div>
+          <p class="shot-prompt-zh">
+            特写拍摄古代女性配饰平铺静物：
+            赤金盘螭璎珞圈，盘龙纹精雕；
+            旁置白玉蝴蝶发簪，缀粉色绛珠草形珠串步摇；
+            铺于水绿色云锦面料之上；
+            柔和侧光，突出金银玉器质感，
+            故宫文物摄影风格，高级质感
+          </p>
+          <p class="shot-prompt-en">
+            Still life flat lay of ancient Chinese jewelry: red gold coiled dragon necklace with intricate scale carving, white jade butterfly hairpin with pink pearl-grass drop ornaments, arranged on aqua-green Yunjin silk fabric, soft side lighting highlighting metal and jade textures, Palace Museum archival photography aesthetic, luxury product still life
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">静物平铺</span>
+            <span class="shot-tag">配饰特写</span>
+            <span class="shot-tag">故宫美学</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景融合图 -->
+      <div class="shot-card shot-scene wide fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🎋</span>
+            场景氛围图
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">SCENE · 场景融合</span>
+          <div class="shot-name">葬花 · 潇湘馆晚春</div>
+          <p class="shot-prompt-zh">
+            林黛玉立于桃花林间，手持花锄与花囊，
+            身着素白云锦暗花长裙，衣摆散落于满地落花；
+            桃花瓣如雪飞落，轻附于裙裾与发间；
+            夕阳余晖从竹林透入，金光斑驳；
+            人物神情悲悯而从容，仰面看花，
+            背景虚化为潇湘馆竹影与飘散花瓣；
+            大场景全身构图，诗意写意，
+            明代文人画与工笔结合，水墨淡彩风格
+          </p>
+          <p class="shot-prompt-en">
+            Lin Daiyu in peach blossom grove, holding flower hoe and silk blossom pouch, white Yunjin hidden-pattern gown with hem scattered among fallen petals, peach blossoms drifting like snow settling on skirt hem and hair, dappled golden sunset filtering through bamboo, serene melancholy expression gazing upward at falling flowers, wide full-body scene composition, poetic painterly atmosphere, Ming dynasty literati painting meets gongbi style, ink wash with delicate color
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">大场景</span>
+            <span class="shot-tag">葬花意境</span>
+            <span class="shot-tag">水墨淡彩</span>
+            <span class="shot-tag">明代画风</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 织物质感展示图 -->
+      <div class="shot-card shot-texture fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">✨</span>
+            织物质感展示
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">TEXTURE · 品牌展示图</span>
+          <div class="shot-name">素锦流光 · 云锦展示</div>
+          <p class="shot-prompt-zh">
+            品牌宣传级摄影：
+            整幅素白云锦面料自然垂落，
+            暗花绛珠草纹在光线流动间若隐若现，
+            面料一角叠压于古代书册之上，
+            旁置一支白玉毛笔与青花小瓷；
+            冷白色调，极简东方美学，
+            高端时尚大片级拍摄，留白充足
+          </p>
+          <p class="shot-prompt-en">
+            Brand campaign photography: white Yunjin silk fabric naturally draped and falling, hidden crimson-pearl grass pattern emerging in shifting light, corner folded over ancient calligraphy book, accompanied by white jade brush and blue-white porcelain bowl, cool white tone palette, minimalist Eastern aesthetic, luxury editorial fashion photography style, generous white space composition
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">品牌宣传</span>
+            <span class="shot-tag">极简东方</span>
+            <span class="shot-tag">时尚大片</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /shots-grid -->
+  </div><!-- /shots-section -->
+</div><!-- /section-wrapper -->
+</section>
+
+<!-- DIVIDER -->
+<div class="char-divider">
+  <div class="char-divider-line"></div>
+  <div class="char-divider-text">❖</div>
+  <div class="char-divider-line rev"></div>
+</div>
+
+<!-- ═══════════════════════════════ 贾宝玉 ═══════════════════════════════ -->
+<section id="baoyu" class="baoyu-section">
+<div class="section-wrapper">
+
+  <div class="section-header fade-in">
+    <span class="section-badge">CHARACTER 02 · 荣国府衔玉公子</span>
+    <h2 class="section-title" style="color: var(--gold-light);">贾宝玉</h2>
+    <div class="section-rule"></div>
+    <p class="section-desc">衔玉而生的贵族公子，大红袍服与通灵宝玉是其标志。云锦"应金·起花"品类最能还原其华贵气象。</p>
+  </div>
+
+  <!-- 角色介绍 -->
+  <div class="char-intro reverse fade-in">
+    <div class="char-bio">
+      <div>
+        <div class="char-name-large" style="color: var(--gold-light);">贾宝玉</div>
+        <div class="char-epithet">衔玉而生 · 怡红公子 · 神瑛侍者</div>
+      </div>
+
+      <p class="char-text">
+        荣国府二公子，衔美玉而诞，是大观园的核心与灵魂。
+        他厌恶仕途经济，独爱与女儿们相处，视众女儿为"水做的骨肉"。
+        与黛玉木石前盟，情深缘浅；通灵宝玉是前世今生的凭证，
+        最终悬崖撒手，归位顽石，留下无数唏嘘。
+      </p>
+
+      <div class="original-quote">
+        <p>
+          头上戴着束发嵌宝紫金冠，齐眉勒着二龙抢珠金抹额，
+          穿一件二色金百蝶穿花大红箭袖，束着五彩丝攒花结长穗宫绦，
+          外罩石青起花八团倭缎排穗褂；
+          项上金螭璎珞，又有一根五色丝绦，
+          系着一块美玉——通灵宝玉。
+        </p>
+        <span class="chapter-ref">── 第三回《荣国府归省庆元宵》林黛玉初见宝玉</span>
+      </div>
+
+      <div class="original-quote">
+        <p>
+          面如中秋之月，色如春晓之花，鬓若刀裁，
+          眉如墨画，面如桃瓣，目若秋波。
+          虽怒时而若笑，即嗔视而有情。
+        </p>
+        <span class="chapter-ref">── 第三回 · 林黛玉眼中的贾宝玉</span>
+      </div>
+
+      <div class="costume-elements">
+        <div class="costume-el">
+          <span class="costume-el-icon">👑</span>
+          <span class="costume-el-name">束发紫金冠</span>
+          <span class="costume-el-desc">嵌宝紫金冠，二龙抢珠金抹额</span>
+        </div>
+        <div class="costume-el">
+          <span class="costume-el-icon">🔴</span>
+          <span class="costume-el-name">大红箭袖</span>
+          <span class="costume-el-desc">二色金百蝶穿花，云锦起花品类</span>
+        </div>
+        <div class="costume-el">
+          <span class="costume-el-icon">🪬</span>
+          <span class="costume-el-name">通灵宝玉</span>
+          <span class="costume-el-desc">五色丝绦系挂，前世今生凭证</span>
+        </div>
+        <div class="costume-el">
+          <span class="costume-el-icon">🟢</span>
+          <span class="costume-el-name">石青倭缎褂</span>
+          <span class="costume-el-desc">八团纹样，外罩排穗华褂</span>
+        </div>
+      </div>
+
+      <div class="yunjin-craft-box">
+        <p>
+          宝玉服饰之云锦还原，以<strong style="color: var(--gold);">「应金·起花·八团」</strong>品类为核心。
+          以真金银线为主要装饰，图案富丽堂皇，光泽厚重；
+          大红底色织"二色金百蝶穿花"，双色金线交替令花纹呈现立体层次；
+          石青褂配八团龙纹，对应书中"缕金"描写，
+          为历代皇家龙袍指定工艺，工时约4500小时以上。
+        </p>
+        <div class="craft-tags">
+          <span class="craft-tag">应金起花</span>
+          <span class="craft-tag">八团龙纹</span>
+          <span class="craft-tag">二色金线</span>
+          <span class="craft-tag">百蝶穿花</span>
+          <span class="craft-tag">皇家工艺</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="char-portrait">
+      <div class="portrait-frame baoyu-frame">
+        <span class="portrait-char">玉</span>
+        <div class="portrait-name" style="color: var(--gold-light);">贾宝玉</div>
+        <div class="portrait-role">荣国府公子 · 怡红公子</div>
+        <div class="portrait-tags">
+          <span class="portrait-tag">华贵风流</span>
+          <span class="portrait-tag">多情善感</span>
+          <span class="portrait-tag">衔玉而生</span>
+          <span class="portrait-tag">叛逆公子</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI 生图方案 -->
+  <div class="shots-section fade-in">
+    <div class="shots-title" style="color: var(--gold-light);">贾宝玉 · AI 生图全套方案</div>
+    <p class="shots-subtitle">FULL SHOT PLAN · 六视角完整提示词</p>
+
+    <div class="shots-grid">
+
+      <!-- 全身造型图 -->
+      <div class="shot-card shot-full baoyu wide fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🖼</span>
+            全身造型图
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">FULL BODY · 全身造型</span>
+          <div class="shot-name">怡红公子 · 全身立像</div>
+          <p class="shot-prompt-zh">
+            贾宝玉，面若春花的贵族少年，
+            头戴束发嵌宝紫金冠，额勒二龙抢珠金抹额，
+            身穿二色金百蝶穿花大红云锦箭袖袍，
+            外罩石青八团云锦倭缎褂，衣摆排穗随风，
+            腰束五彩丝攒花宫绦，
+            颈戴金螭璎珞，胸前以五色丝绦悬通灵宝玉；
+            神情温柔多情，眼中含笑，
+            全身构图，背景为怡红院海棠花盛开，
+            绿竹成荫，工笔重彩，清代肖像画风格，极精细
+          </p>
+          <p class="shot-prompt-en">
+            Jia Baoyu full body portrait, beautiful aristocratic young man, purple-gold hair crown with embedded gems, double-dragon gold forehead band, crimson Yunjin brocade archer-sleeve robe with two-tone gold butterfly weave pattern, stone-blue eight-medallion Yunjin outer robe with hanging fringe, five-color silk knotted waist sash, gold dragon necklace, magical jade pendant on five-color cord, warm gentle smile expression, full body composition, Yihong courtyard with blooming begonia and bamboo, Qing dynasty portrait painting style, ultra-detailed masterpiece
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">全身构图</span>
+            <span class="shot-tag">工笔重彩</span>
+            <span class="shot-tag">清代画风</span>
+            <span class="shot-tag">云锦起花</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 半身特写 -->
+      <div class="shot-card shot-bust baoyu fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">👤</span>
+            半身特写
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">BUST SHOT · 半身特写</span>
+          <div class="shot-name">如月如花 · 上半身像</div>
+          <p class="shot-prompt-zh">
+            贾宝玉半身像，聚焦面部与胸前配饰，
+            面如中秋月，眉目清朗多情；
+            大红云锦领口精细，二色金百蝶穿花清晰可见；
+            金螭璎珞贴颈，通灵宝玉悬于胸前，
+            玉质温润微透，刻字依稀可见；
+            工笔淡彩，背景虚化怡红院窗格与海棠
+          </p>
+          <p class="shot-prompt-en">
+            Jia Baoyu bust portrait, face bright as autumn moon, expressive warm eyes, crimson Yunjin brocade collar with clear two-tone gold butterfly pattern, gold dragon necklace at throat, luminous jade pendant on chest with faint inscription visible, soft gongbi watercolor style, blurred Yihong courtyard lattice window and begonia background
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">半身构图</span>
+            <span class="shot-tag">通灵宝玉</span>
+            <span class="shot-tag">淡彩晕染</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 云锦纹样细节 -->
+      <div class="shot-card shot-detail fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🔍</span>
+            云锦纹样细节
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">DETAIL · 云锦纹样局部</span>
+          <div class="shot-name">二色金 · 百蝶穿花纹</div>
+          <p class="shot-prompt-zh">
+            极近距微距拍摄大红云锦织物：
+            二色金（赤金+淡金）交替织就百蝶穿花纹，
+            蝴蝶翅膀以深浅两色金线表现层次，
+            花卉枝叶以深红彩线相衬，
+            光泽厚重灿烂，
+            立体感极强，博物馆级文物摄影
+          </p>
+          <p class="shot-prompt-en">
+            Extreme macro photograph of crimson Yunjin brocade: two-tone gold thread butterfly-through-flowers pattern, deep gold and pale gold alternating to create butterfly wing dimension, floral stems in deep-red contrast threads, lustrous heavy golden sheen, strong three-dimensional texture, museum archival textile photography
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">二色金</span>
+            <span class="shot-tag">云锦微距</span>
+            <span class="shot-tag">文物摄影</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 通灵宝玉特写 -->
+      <div class="shot-card shot-accessory fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🔮</span>
+            通灵宝玉特写
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">ACCESSORY · 核心配饰特写</span>
+          <div class="shot-name">通灵宝玉 · 五色丝绦</div>
+          <p class="shot-prompt-zh">
+            特写拍摄通灵宝玉：
+            温润羊脂白玉，正面刻"莫失莫忘，仙寿恒昌"，
+            背面刻"一除邪祟、二疗冤疾、三知祸福"；
+            系于五色丝绦之上，绦上打攒花结；
+            铺于大红云锦之上，
+            侧光突出玉质温润与丝线色彩，
+            极品玉器文物摄影，高度写实
+          </p>
+          <p class="shot-prompt-en">
+            Close-up still life: Tongling Baoyu magical jade, warm mutton-fat white nephrite, front inscription "never lose never forget, immortal longevity", back inscription with three blessings, tied on five-color silk cord with elaborate knot, resting on crimson Yunjin silk, side lighting highlighting jade translucency and silk thread colors, museum-quality jade artifact photography, highly realistic
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">通灵宝玉</span>
+            <span class="shot-tag">玉器特写</span>
+            <span class="shot-tag">文物质感</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景图 -->
+      <div class="shot-card shot-scene baoyu wide fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">🌸</span>
+            场景氛围图
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">SCENE · 场景融合</span>
+          <div class="shot-name">怡红院 · 海棠盛放</div>
+          <p class="shot-prompt-zh">
+            贾宝玉漫步于怡红院廊下，
+            身着大红云锦袍，外罩石青褂，
+            一手轻托从枝头落下的海棠花瓣，仰首望花，
+            神情温柔出神；
+            满园海棠盛放如霞，花瓣飘落于袍摆与发冠；
+            红色与金色服装在绿竹与粉花中格外耀眼；
+            大场景横构图，晴日午后光线；
+            工笔重彩，清代院体画风格，
+            华丽而不失文气
+          </p>
+          <p class="shot-prompt-en">
+            Jia Baoyu strolling in Yihong Courtyard colonnade, crimson Yunjin robe with stone-blue outer robe, one hand gently catching fallen begonia petal, gazing upward at blossoming trees, soft dreamy expression, sea of blooming begonia in full flower surrounding the courtyard, petals drifting onto robe hem and crown, vibrant red and gold against green bamboo and pink blossoms, wide horizontal composition, clear afternoon light, Qing dynasty court painting style, magnificent yet scholarly
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">大场景横构图</span>
+            <span class="shot-tag">怡红院</span>
+            <span class="shot-tag">清代院体</span>
+            <span class="shot-tag">工笔重彩</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 云锦产品展示 -->
+      <div class="shot-card shot-texture fade-in">
+        <div class="shot-visual">
+          <div class="shot-visual-text">
+            <span class="shot-visual-icon">✨</span>
+            云锦产品展示
+          </div>
+        </div>
+        <div class="shot-label">
+          <span class="shot-type">TEXTURE · 品牌展示图</span>
+          <div class="shot-name">金光满堂 · 云锦起花展示</div>
+          <p class="shot-prompt-zh">
+            品牌宣传级摄影：
+            整幅大红云锦面料自然垂落，
+            二色金百蝶穿花纹在光线中金光流动，
+            面料一角铺展于紫金色锦盒之上，
+            旁置一枚通灵玉形状的白玉摆件；
+            暖金色调，富丽堂皇东方美学，
+            高端收藏品宣传风格，留白构图
+          </p>
+          <p class="shot-prompt-en">
+            Brand campaign photography: crimson Yunjin brocade fabric naturally draped, two-tone gold butterfly-flower pattern shimmering in warm light, corner spread over purple-gold lacquer box, accompanied by white jade Tongling-shaped ornament, warm gold color palette, imperial opulence Eastern aesthetic, luxury collectible campaign style, balanced negative space composition
+          </p>
+          <div class="shot-tags">
+            <span class="shot-tag">品牌宣传</span>
+            <span class="shot-tag">东方奢华</span>
+            <span class="shot-tag">收藏品风格</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /shots-grid -->
+  </div><!-- /shots-section -->
+</div><!-- /section-wrapper -->
+</section>
+
+<!-- ═══════════════════════════════ 使用指南 ═══════════════════════════════ -->
+<section id="guide" class="howto-section">
+<div class="section-wrapper">
+
+  <div class="section-header fade-in">
+    <span class="section-badge">CHAPTER 03 · AI 图像生成使用指南</span>
+    <h2 class="section-title">生图平台与操作建议</h2>
+    <div class="section-rule"></div>
+    <p class="section-desc">根据不同平台特性选择提示词版本，合理搭配质量词与风格参数，获得最佳效果。</p>
+  </div>
+
+  <div class="platform-grid fade-in">
+    <div class="platform-card">
+      <div class="platform-name">Midjourney</div>
+      <div class="platform-eng">MJ V6 / NIJI 6</div>
+      <p class="platform-use">最适合生成精美古风人物图，niji 6 模式专为日本动漫与中国古风优化，人物面部精致，服装细节丰富。</p>
+      <div class="platform-tip">
+        使用英文提示词，末尾加：<br>
+        <code style="color: var(--gold-light); font-size: 11px;">--ar 3:4 --niji 6 --style scenic</code><br>
+        全身图可用 <code style="color: var(--gold-light); font-size: 11px;">--ar 2:3</code>，场景图用 <code style="color: var(--gold-light); font-size: 11px;">--ar 16:9</code>
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">DALL·E 3</div>
+      <div class="platform-eng">via ChatGPT / API</div>
+      <p class="platform-use">中英文提示词均可直接使用，理解力强，对复杂描述执行度高。适合快速出图验证构图，细节可进一步精修。</p>
+      <div class="platform-tip">
+        直接粘贴中文提示词即可。<br>
+        可补充：「请以工笔画风格绘制，不要用现代风格」强制限定美学方向
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">文心一格</div>
+      <div class="platform-eng">百度 · 国内免费</div>
+      <p class="platform-use">中文提示词效果最佳，对古典汉服与传统美学理解较好，免费额度充足，适合快速原型验证。</p>
+      <div class="platform-tip">
+        选择「古风」风格预设，<br>
+        上传参考图（古代仕女画）作为风格参考，效果提升显著
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Stable Diffusion</div>
+      <div class="platform-eng">本地部署 / LiblibAI</div>
+      <p class="platform-use">配合专属古风模型（如 majicMIX、墨幽人造人），云锦纹样最接近真实织物质感，适合最终品质输出。</p>
+      <div class="platform-tip">
+        推荐 LoRA：<br>
+        <code style="color: var(--gold-light); font-size: 11px;">hanfu_dress / chinese_traditional_costume</code><br>
+        云锦纹样细节图建议加入 <code style="color: var(--gold-light); font-size: 11px;">textile_detail LoRA</code>
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">哩布哩布 LiblibAI</div>
+      <div class="platform-eng">国内 SD 托管平台</div>
+      <p class="platform-use">无需本地部署，直接调用古风专属模型，中文提示词支持好，社区资源丰富，适合非技术用户。</p>
+      <div class="platform-tip">
+        搜索模型关键词：「红楼」「古风仕女」「汉服」<br>
+        选择"工笔画"或"重彩"风格模型效果最佳
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Adobe Firefly</div>
+      <div class="platform-eng">创意云 · 商用安全</div>
+      <p class="platform-use">商用版权最安全，训练素材均获授权。配饰静物与云锦面料展示图效果出众，适合品牌商用输出。</p>
+      <div class="platform-tip">
+        云锦产品展示图 / 静物平铺图首选<br>
+        使用英文提示词，风格选择「Digital Art」+「Detailed」
+      </div>
+    </div>
+  </div>
+
+  <div class="steps-grid fade-in" style="margin-top: 80px;">
+    <div class="step-item">
+      <span class="step-num">一</span>
+      <div class="step-title">确定用途</div>
+      <p class="step-desc">品牌推广 / 内容创作 / 产品设计，用途决定画面风格与构图比例</p>
+    </div>
+    <div class="step-item">
+      <span class="step-num">二</span>
+      <div class="step-title">选择视角</div>
+      <p class="step-desc">从全身图、半身图、细节图、配饰图、场景图中按需选取</p>
+    </div>
+    <div class="step-item">
+      <span class="step-num">三</span>
+      <div class="step-title">选择平台</div>
+      <p class="step-desc">按商用需求、预算、风格偏好选择最合适的 AI 平台与模型</p>
+    </div>
+    <div class="step-item">
+      <span class="step-num">四</span>
+      <div class="step-title">添加参考图</div>
+      <p class="step-desc">上传真实云锦织物图片作为参考，确保纹理符合工艺真实性</p>
+    </div>
+    <div class="step-item">
+      <span class="step-num">五</span>
+      <div class="step-title">精修输出</div>
+      <p class="step-desc">用 Photoshop / Topaz 精修放大，配合云锦实物图形成完整品牌物料</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<footer>
+  <div class="footer-logo">织锦红楼</div>
+  <p class="footer-note" style="margin-bottom: 12px;">YUNJIN STUDIO · 南京云锦非物质文化遗产传承品牌</p>
+  <p class="footer-note">本方案引用《红楼梦》原著文字，仅作文化推广用途 · AI提示词可用于 Midjourney / DALL·E 3 / 文心一格等平台</p>
+</footer>
+
+<script>
+// Scroll-triggered fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
