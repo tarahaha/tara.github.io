@@ -1,0 +1,7 @@
+# Prevent image files from appearing as non-renderable binary diffs in code review
+*.png -diff linguist-generated
+*.jpg -diff linguist-generated
+*.jpeg -diff linguist-generated
+*.gif -diff linguist-generated
+*.webp -diff linguist-generated
+*.ico -diff linguist-generated
